@@ -23,9 +23,15 @@ public class Arrays {
         int[] reverseArrInput = {1, 2, 3, 4, 5};
         reverseArrayOpt(reverseArrInput);
         System.out.println("reverse arrays :" + java.util.Arrays.toString(reverseArrInput));
-        int[] moveZeroArr = {1,0,3,0,5,0};
+        int[] moveZeroArr = {1, 0, 3, 0, 5, 0};
         moveZero(moveZeroArr);
-        System.out.println("move all zeros bf : "+ java.util.Arrays.toString(moveZeroArr));
+        System.out.println("move all zeros bf : " + java.util.Arrays.toString(moveZeroArr));
+        int[] rightRotationArray = {1, 2, 3, 4, 5, 6};
+        int[] leftRotationArray = {1, 2, 3, 4, 5, 6};
+        rightArrayRotation(rightRotationArray,2);
+        leftArrayRotation(leftRotationArray,2);
+        System.out.println("right rotation k=2  "+java.util.Arrays.toString(rightRotationArray));
+        System.out.println("left rotation k=2  "+java.util.Arrays.toString(leftRotationArray));
 
     }
 
@@ -143,5 +149,28 @@ public class Arrays {
             count++;
         }
 
+    }
+    public static void rightArrayRotation(int[] arr,int k){
+        int n = arr.length;
+         k = k%n;
+         reverse(arr,0,n-1);//reverse entire array
+         reverse(arr,0,k-1);//reverse first k element
+         reverse(arr,k,n-1);//reverse remaining n-k t element
+    }
+    public static void leftArrayRotation(int[] arr,int k){
+        int n = arr.length;
+        k = k%n;
+        reverse(arr,0,k-1);//reverse first k element
+        reverse(arr,k,n-1);//reverse remaining n-k t element
+        reverse(arr,0,n-1);//reverse entire array
+    }
+    public static void reverse(int[] arr, int left,int right){
+        while(left< right){
+            int temp = arr[left];
+            arr[left]=arr[right];
+            arr[right]=temp;
+            left++;
+            right--;
+        }
     }
 }
