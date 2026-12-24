@@ -1,5 +1,10 @@
 package streamQuestions.dsa.restart.arrays;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
 public class Arrays {
     public static void main(String[] args) {
         //    day 1
@@ -25,14 +30,20 @@ public class Arrays {
         System.out.println("reverse arrays :" + java.util.Arrays.toString(reverseArrInput));
         int[] moveZeroArr = {1, 0, 3, 0, 5, 0};
         moveZero(moveZeroArr);
-        System.out.println("move all zeros bf : " + java.util.Arrays.toString(moveZeroArr));
+        System.out.println("move all zeros  : " + java.util.Arrays.toString(moveZeroArr));
         int[] rightRotationArray = {1, 2, 3, 4, 5, 6};
         int[] leftRotationArray = {1, 2, 3, 4, 5, 6};
-        rightArrayRotation(rightRotationArray,2);
-        leftArrayRotation(leftRotationArray,2);
-        System.out.println("right rotation k=2  "+java.util.Arrays.toString(rightRotationArray));
-        System.out.println("left rotation k=2  "+java.util.Arrays.toString(leftRotationArray));
-
+        rightArrayRotation(rightRotationArray, 2);
+        leftArrayRotation(leftRotationArray, 2);
+        System.out.println("right rotation k=2  " + java.util.Arrays.toString(rightRotationArray));
+        System.out.println("left rotation k=2  " + java.util.Arrays.toString(leftRotationArray));
+        int[] containsDuplicate = {1, 2, 3, 4, 5, 6, 6};
+        System.out.println("check duplicate : " + containsDuplicate(containsDuplicate));
+        int[] twoSum = {2, 7, 11, 15, 6};
+        System.out.println("two sum using map : " + java.util.Arrays.toString(twoSum(twoSum, 21)));
+        int[] duplicateZero={1,0,2,3,0,4,5,0};
+        duplicateZero(duplicateZero);
+        System.out.println("duplicate zero : "+ java.util.Arrays.toString(duplicateZero));
     }
 
     public static int sum(int[] arr) {
@@ -150,27 +161,63 @@ public class Arrays {
         }
 
     }
-    public static void rightArrayRotation(int[] arr,int k){
+
+    public static void rightArrayRotation(int[] arr, int k) {
         int n = arr.length;
-         k = k%n;
-         reverse(arr,0,n-1);//reverse entire array
-         reverse(arr,0,k-1);//reverse first k element
-         reverse(arr,k,n-1);//reverse remaining n-k t element
+        k = k % n;
+        reverse(arr, 0, n - 1);//reverse entire array
+        reverse(arr, 0, k - 1);//reverse first k element
+        reverse(arr, k, n - 1);//reverse remaining n-k t element
     }
-    public static void leftArrayRotation(int[] arr,int k){
+
+    public static void leftArrayRotation(int[] arr, int k) {
         int n = arr.length;
-        k = k%n;
-        reverse(arr,0,k-1);//reverse first k element
-        reverse(arr,k,n-1);//reverse remaining n-k t element
-        reverse(arr,0,n-1);//reverse entire array
+        k = k % n;
+        reverse(arr, 0, k - 1);//reverse first k element
+        reverse(arr, k, n - 1);//reverse remaining n-k t element
+        reverse(arr, 0, n - 1);//reverse entire array
     }
-    public static void reverse(int[] arr, int left,int right){
-        while(left< right){
+
+    public static void reverse(int[] arr, int left, int right) {
+        while (left < right) {
             int temp = arr[left];
-            arr[left]=arr[right];
-            arr[right]=temp;
+            arr[left] = arr[right];
+            arr[right] = temp;
             left++;
             right--;
         }
     }
+
+    public static boolean containsDuplicate(int[] arr) {
+        Set<Integer> integerSet = new HashSet<>();
+        for (Integer element : arr) {
+            if (!integerSet.add(element)) return true;
+        }
+        return false;
+    }
+
+    public static int[] twoSum(int[] arr, int target) {
+//
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < arr.length; i++) {
+            int diff = target - arr[i];
+            if (map.containsKey(diff)) {
+                return new int[]{map.get(diff), i};
+            }
+            map.put(arr[i], i);
+        }
+        return new int[0];
+    }
+
+    public static void duplicateZero(int[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == 0) {
+                for (int j = arr.length - 1; j > i; j--) {
+                    arr[j] = arr[j - 1];
+                }
+                i++;
+            }
+        }
+    }
+
 }
