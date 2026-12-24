@@ -15,6 +15,18 @@ public class Arrays {
         System.out.println("find second largest : " + secondLargest(arr));
         int[] consecutive1 = {0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1};
         System.out.println("max consecutive 1: " + maxConsecutive1(consecutive1));
+        int[] buyAndSellArray = {7, 1, 5, 3, 6, 4};
+
+        System.out.println("max profit : " + findMaxProfit(buyAndSellArray));
+        int[] out = reverseArrayBF(arr);
+        System.out.println("reverseArrayBF :" + java.util.Arrays.toString(out));
+        int[] reverseArrInput = {1, 2, 3, 4, 5};
+        reverseArrayOpt(reverseArrInput);
+        System.out.println("reverse arrays :" + java.util.Arrays.toString(reverseArrInput));
+        int[] moveZeroArr = {1,0,3,0,5,0};
+        moveZero(moveZeroArr);
+        System.out.println("move all zeros bf : "+ java.util.Arrays.toString(moveZeroArr));
+
     }
 
     public static int sum(int[] arr) {
@@ -77,5 +89,59 @@ public class Arrays {
             }
         }
         return m;
+    }
+
+    public static int findMaxProfit(int[] arr) {
+        if (arr.length < 2) {
+            return 0;
+        }
+        int minPrice = arr[0], maxProfit = 0; //minPrice = 7 max profit 0
+        for (int i = 1; i < arr.length; i++) {
+            maxProfit = Math.max(maxProfit, arr[i] - minPrice);
+            minPrice = Math.min(minPrice, arr[i]);
+
+        }
+        return maxProfit;
+    }
+
+    public static int[] reverseArrayBF(int[] arr) {
+        int[] resvesreArr = new int[arr.length];
+        for (int i = arr.length - 1; i >= 0; i--) {
+            resvesreArr[arr.length - 1 - i] = arr[i];
+        }
+        return resvesreArr;
+    }
+
+    public static void reverseArrayOpt(int[] arr) {
+        int left = 0, right = arr.length - 1;
+        while (left < right) {
+            swap(left, right, arr);
+            left++;
+            right--;
+        }
+
+    }
+
+    public static void swap(int left, int right, int[] arr) {
+        int temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
+    }
+
+    public static void moveZero(int[] arr) {
+        int count = 0;
+//move all non zero to the front
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] != 0) {
+                arr[count] = arr[i];
+                count++;
+            }
+        }
+        //fill the rest with zero
+        while (count < arr.length) {
+            arr[count] = 0;
+            count++;
+        }
+
     }
 }
