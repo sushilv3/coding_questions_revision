@@ -41,9 +41,15 @@ public class Arrays {
         System.out.println("check duplicate : " + containsDuplicate(containsDuplicate));
         int[] twoSum = {2, 7, 11, 15, 6};
         System.out.println("two sum using map : " + java.util.Arrays.toString(twoSum(twoSum, 21)));
-        int[] duplicateZero={1,0,2,3,0,4,5,0};
+        System.out.println("two sum using twoSumWithTwoPointer : " + java.util.Arrays.toString(twoSumWithTwoPointer(twoSum, 21)));
+
+        int[] duplicateZero = {1, 0, 2, 3, 0, 4, 5, 0};
         duplicateZero(duplicateZero);
-        System.out.println("duplicate zero : "+ java.util.Arrays.toString(duplicateZero));
+        System.out.println("duplicate zero : " + java.util.Arrays.toString(duplicateZero));
+
+        int[] containsMostWater = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+        System.out.println("most contains water : " + containsMostWater(containsMostWater));
+        String palindrome = "a man  a plan, a canal: panama";
     }
 
     public static int sum(int[] arr) {
@@ -209,6 +215,24 @@ public class Arrays {
         return new int[0];
     }
 
+    //it apply on sorted array
+    public static int[] twoSumWithTwoPointer(int[] arr, int target) {
+        int left = 0, right = arr.length - 1;
+        while (left < right) {
+            int sum = arr[left] + arr[right];
+            if (sum == target) {
+//                return new int[]{left, right};// return index
+                return new int[]{arr[left], arr[right]};// return value
+
+            } else if (sum < target) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+        return new int[0];
+    }
+
     public static void duplicateZero(int[] arr) {
         for (int i = 0; i < arr.length; i++) {
             if (arr[i] == 0) {
@@ -220,4 +244,18 @@ public class Arrays {
         }
     }
 
+    public static int containsMostWater(int[] arr) {
+        int left = 0, right = arr.length - 1;
+        int best = 0;
+        while (left < right) {
+            int area = (Math.min(arr[left], arr[right])) * (right - left);
+            best = Math.max(area, best);
+            if (left < right) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+        return best;
+    }
 }
