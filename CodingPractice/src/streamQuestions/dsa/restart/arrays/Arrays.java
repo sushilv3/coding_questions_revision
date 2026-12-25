@@ -1,9 +1,6 @@
 package streamQuestions.dsa.restart.arrays;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class Arrays {
     public static void main(String[] args) {
@@ -42,6 +39,8 @@ public class Arrays {
         int[] twoSum = {2, 7, 11, 15, 6};
         System.out.println("two sum using map : " + java.util.Arrays.toString(twoSum(twoSum, 21)));
         System.out.println("two sum using twoSumWithTwoPointer : " + java.util.Arrays.toString(twoSumWithTwoPointer(twoSum, 21)));
+        int[] threeSum={-4,-1,-1,0,1,2};
+        System.out.println("three sum  : " + threeSum(threeSum));
 
         int[] duplicateZero = {1, 0, 2, 3, 0, 4, 5, 0};
         duplicateZero(duplicateZero);
@@ -49,6 +48,12 @@ public class Arrays {
 
         int[] containsMostWater = {1, 8, 6, 2, 5, 4, 8, 3, 7};
         System.out.println("most contains water : " + containsMostWater(containsMostWater));
+
+        int[] trappingRain = {0,1,0,2,1,0,1,3,2,1,2,1};
+
+        System.out.println("trapping rain : " + trappingRain(trappingRain));
+
+
         String palindrome = "a man  a plan, a canal: panama";
     }
 
@@ -233,6 +238,33 @@ public class Arrays {
         return new int[0];
     }
 
+    public static List<List<Integer>> threeSum(int[] nums){
+        java.util.Arrays.sort(nums);//sort array
+        List<List<Integer>> result = new ArrayList<>();
+        for(int i=0;i<nums.length;i++){
+            if(i>0 && nums[i]==nums[i-1]){
+                continue;
+            }
+            int left=i+1,right=nums.length-1;
+            while(left<right){
+                int sum = nums[i]+nums[left]+nums[right];
+                if(sum>0){
+                   right--;
+                } else if (sum<0) {
+                    left++;
+                }
+                else {
+                    result.add(java.util.Arrays.asList(nums[i],nums[left],nums[right]));
+               left++;
+               right--;
+               while(left<right && nums[left]==nums[left-1]) left++;
+               while(left<right && nums[right]==nums[right+1]) right++;
+                }
+            }
+        }
+        return result;
+    }
+
     public static void duplicateZero(int[] arr) {
         for (int i = 0; i < arr.length; i++) {
             if (arr[i] == 0) {
@@ -257,5 +289,26 @@ public class Arrays {
             }
         }
         return best;
+    }
+
+    public static int trappingRain(int[] arr){
+//        int[] trappingRain = {0,1,0,2,1,0,1,3,2,1,2,1};
+        int left=0,right=arr.length-1;
+
+        int leftMax=0,rightMax=0;
+        int result=0;
+        while(left<right){
+            if(leftMax<=rightMax){
+                leftMax=Math.max(left,arr[left]);
+                result+=leftMax-arr[left];
+                left++;
+            }else {
+                rightMax=Math.max(rightMax,arr[right]);
+                result+=rightMax-arr[right];
+                right--;
+            }
+
+        }
+        return result;
     }
 }
