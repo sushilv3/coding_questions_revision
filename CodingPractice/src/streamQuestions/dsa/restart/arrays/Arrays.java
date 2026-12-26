@@ -52,6 +52,9 @@ public class Arrays {
         int[] trappingRain = {0,1,0,2,1,0,1,3,2,1,2,1};
 
         System.out.println("trapping rain : " + trappingRain(trappingRain));
+        int[] sortColors = {2,0,2,1,1,0};
+        sortColors(sortColors);
+        System.out.println("sort color  : " + java.util.Arrays.toString(sortColors));
 
 
         String palindrome = "a man  a plan, a canal: panama";
@@ -310,5 +313,28 @@ public class Arrays {
 
         }
         return result;
+    }
+
+    public static void sortColors(int[] arr){
+
+
+        int left=0,k=0;
+        int right= arr.length-1;
+        while(k<=right){
+            if(arr[k]==0){
+                int temp = arr[left];
+                arr[left]=arr[k];
+                arr[k]=temp;
+                left++;
+                k++;
+            } else if (arr[k]==2) {
+                int temp = arr[k];
+                arr[k]=arr[right];
+                arr[right]=temp;
+                right--;
+            }else{
+                k++;
+            }
+        }
     }
 }
