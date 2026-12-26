@@ -46,6 +46,7 @@ public class Arrays {
         duplicateZero(duplicateZero);
         System.out.println("duplicate zero : " + java.util.Arrays.toString(duplicateZero));
 
+
         int[] containsMostWater = {1, 8, 6, 2, 5, 4, 8, 3, 7};
         System.out.println("most contains water : " + containsMostWater(containsMostWater));
 
@@ -55,10 +56,11 @@ public class Arrays {
         int[] sortColors = {2, 0, 2, 1, 1, 0};
         sortColors(sortColors);
         System.out.println("sort color  : " + java.util.Arrays.toString(sortColors));
-        int[] removeDuplicate = {0,0,1,1,1,1,2,3,3};
+        int[] removeDuplicate = {0, 0, 1, 1, 1, 1, 2, 3, 3};
         System.out.println("remove duplicate : " + removeDuplicate(removeDuplicate));
 
-
+        int[] maxSubAvg = {1,12,-5,-6,50,3};
+        System.out.println("max Sub Array Avg : " + maxSubArrayAvg(maxSubAvg,4));
         String palindrome = "a man  a plan, a canal: panama";
     }
 
@@ -348,6 +350,20 @@ public class Arrays {
             }
         }
         return k;
+    }
+
+    public static double maxSubArrayAvg(int[] arr, int k) {
+        double maxAvg = Double.NEGATIVE_INFINITY;
+        for (int i = 0; i < arr.length - k; i++) {
+            int sum = 0;
+            for (int j = i; j < i + k; j++) {
+                sum += arr[j];
+            }
+            double avg = (double) sum / k;
+            maxAvg = Math.max(maxAvg, avg);
+
+        }
+        return maxAvg;
     }
 }
 
