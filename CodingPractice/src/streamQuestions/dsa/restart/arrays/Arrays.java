@@ -61,6 +61,9 @@ public class Arrays {
 
         int[] maxSubAvg = {1,12,-5,-6,50,3};
         System.out.println("max Sub Array Avg : " + maxSubArrayAvg(maxSubAvg,4));
+
+        int[] maxSubAvgOpt = {1,12,-5,-6,50,3};
+        System.out.println("max Sub Array Avg : " + maxSubArrayAvgOpt(maxSubAvgOpt,4));
         String palindrome = "a man  a plan, a canal: panama";
     }
 
@@ -364,6 +367,18 @@ public class Arrays {
 
         }
         return maxAvg;
+    }
+    public static double maxSubArrayAvgOpt(int[] arr, int k) {
+      int currentSum= 0;
+      for(int i =0;i<k;i++){
+          currentSum+=arr[i];
+      }
+      int maxSum=currentSum;
+      for (int i=k;i<arr.length;i++){
+          currentSum=currentSum-arr[i-k]+arr[i];
+          maxSum=Math.max(currentSum,maxSum);
+      }
+      return (double)maxSum/k;
     }
 }
 
