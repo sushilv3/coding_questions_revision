@@ -39,7 +39,7 @@ public class Arrays {
         int[] twoSum = {2, 7, 11, 15, 6};
         System.out.println("two sum using map : " + java.util.Arrays.toString(twoSum(twoSum, 21)));
         System.out.println("two sum using twoSumWithTwoPointer : " + java.util.Arrays.toString(twoSumWithTwoPointer(twoSum, 21)));
-        int[] threeSum={-4,-1,-1,0,1,2};
+        int[] threeSum = {-4, -1, -1, 0, 1, 2};
         System.out.println("three sum  : " + threeSum(threeSum));
 
         int[] duplicateZero = {1, 0, 2, 3, 0, 4, 5, 0};
@@ -49,12 +49,14 @@ public class Arrays {
         int[] containsMostWater = {1, 8, 6, 2, 5, 4, 8, 3, 7};
         System.out.println("most contains water : " + containsMostWater(containsMostWater));
 
-        int[] trappingRain = {0,1,0,2,1,0,1,3,2,1,2,1};
+        int[] trappingRain = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
 
         System.out.println("trapping rain : " + trappingRain(trappingRain));
-        int[] sortColors = {2,0,2,1,1,0};
+        int[] sortColors = {2, 0, 2, 1, 1, 0};
         sortColors(sortColors);
         System.out.println("sort color  : " + java.util.Arrays.toString(sortColors));
+        int[] removeDuplicate = {0,0,1,1,1,1,2,3,3};
+        System.out.println("remove duplicate : " + removeDuplicate(removeDuplicate));
 
 
         String palindrome = "a man  a plan, a canal: panama";
@@ -241,27 +243,26 @@ public class Arrays {
         return new int[0];
     }
 
-    public static List<List<Integer>> threeSum(int[] nums){
+    public static List<List<Integer>> threeSum(int[] nums) {
         java.util.Arrays.sort(nums);//sort array
         List<List<Integer>> result = new ArrayList<>();
-        for(int i=0;i<nums.length;i++){
-            if(i>0 && nums[i]==nums[i-1]){
+        for (int i = 0; i < nums.length; i++) {
+            if (i > 0 && nums[i] == nums[i - 1]) {
                 continue;
             }
-            int left=i+1,right=nums.length-1;
-            while(left<right){
-                int sum = nums[i]+nums[left]+nums[right];
-                if(sum>0){
-                   right--;
-                } else if (sum<0) {
+            int left = i + 1, right = nums.length - 1;
+            while (left < right) {
+                int sum = nums[i] + nums[left] + nums[right];
+                if (sum > 0) {
+                    right--;
+                } else if (sum < 0) {
                     left++;
-                }
-                else {
-                    result.add(java.util.Arrays.asList(nums[i],nums[left],nums[right]));
-               left++;
-               right--;
-               while(left<right && nums[left]==nums[left-1]) left++;
-               while(left<right && nums[right]==nums[right+1]) right++;
+                } else {
+                    result.add(java.util.Arrays.asList(nums[i], nums[left], nums[right]));
+                    left++;
+                    right--;
+                    while (left < right && nums[left] == nums[left - 1]) left++;
+                    while (left < right && nums[right] == nums[right + 1]) right++;
                 }
             }
         }
@@ -294,20 +295,20 @@ public class Arrays {
         return best;
     }
 
-    public static int trappingRain(int[] arr){
+    public static int trappingRain(int[] arr) {
 //        int[] trappingRain = {0,1,0,2,1,0,1,3,2,1,2,1};
-        int left=0,right=arr.length-1;
+        int left = 0, right = arr.length - 1;
 
-        int leftMax=0,rightMax=0;
-        int result=0;
-        while(left<right){
-            if(leftMax<=rightMax){
-                leftMax=Math.max(left,arr[left]);
-                result+=leftMax-arr[left];
+        int leftMax = 0, rightMax = 0;
+        int result = 0;
+        while (left < right) {
+            if (leftMax <= rightMax) {
+                leftMax = Math.max(left, arr[left]);
+                result += leftMax - arr[left];
                 left++;
-            }else {
-                rightMax=Math.max(rightMax,arr[right]);
-                result+=rightMax-arr[right];
+            } else {
+                rightMax = Math.max(rightMax, arr[right]);
+                result += rightMax - arr[right];
                 right--;
             }
 
@@ -315,26 +316,38 @@ public class Arrays {
         return result;
     }
 
-    public static void sortColors(int[] arr){
+    public static void sortColors(int[] arr) {
 
 
-        int left=0,k=0;
-        int right= arr.length-1;
-        while(k<=right){
-            if(arr[k]==0){
+        int left = 0, k = 0;
+        int right = arr.length - 1;
+        while (k <= right) {
+            if (arr[k] == 0) {
                 int temp = arr[left];
-                arr[left]=arr[k];
-                arr[k]=temp;
+                arr[left] = arr[k];
+                arr[k] = temp;
                 left++;
                 k++;
-            } else if (arr[k]==2) {
+            } else if (arr[k] == 2) {
                 int temp = arr[k];
-                arr[k]=arr[right];
-                arr[right]=temp;
+                arr[k] = arr[right];
+                arr[right] = temp;
                 right--;
-            }else{
+            } else {
                 k++;
             }
         }
     }
+
+    public static int removeDuplicate(int[] arr) {
+        int k = 2;
+        for (int i = k; i < arr.length; i++) {
+            if (arr[i] != arr[k - 2]) {
+                arr[k] = arr[i];
+                k++;
+            }
+        }
+        return k;
+    }
 }
+
