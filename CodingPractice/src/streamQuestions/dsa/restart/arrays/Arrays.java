@@ -59,11 +59,14 @@ public class Arrays {
         int[] removeDuplicate = {0, 0, 1, 1, 1, 1, 2, 3, 3};
         System.out.println("remove duplicate : " + removeDuplicate(removeDuplicate));
 
-        int[] maxSubAvg = {1,12,-5,-6,50,3};
-        System.out.println("max Sub Array Avg : " + maxSubArrayAvg(maxSubAvg,4));
+        int[] maxSubAvg = {1, 12, -5, -6, 50, 3};
+        System.out.println("max Sub Array Avg : " + maxSubArrayAvg(maxSubAvg, 4));
 
-        int[] maxSubAvgOpt = {1,12,-5,-6,50,3};
-        System.out.println("max Sub Array Avg : " + maxSubArrayAvgOpt(maxSubAvgOpt,4));
+        int[] maxSubAvgOpt = {1, 12, -5, -6, 50, 3};
+        System.out.println("max Sub Array Avg : " + maxSubArrayAvgOpt(maxSubAvgOpt, 4));
+
+        String longestSubString = "abcabcbb";
+        System.out.println("longest sub String : "+ longestSubString(longestSubString));
         String palindrome = "a man  a plan, a canal: panama";
     }
 
@@ -368,17 +371,34 @@ public class Arrays {
         }
         return maxAvg;
     }
+
     public static double maxSubArrayAvgOpt(int[] arr, int k) {
-      int currentSum= 0;
-      for(int i =0;i<k;i++){
-          currentSum+=arr[i];
-      }
-      int maxSum=currentSum;
-      for (int i=k;i<arr.length;i++){
-          currentSum=currentSum-arr[i-k]+arr[i];
-          maxSum=Math.max(currentSum,maxSum);
-      }
-      return (double)maxSum/k;
+        int currentSum = 0;
+        for (int i = 0; i < k; i++) {
+            currentSum += arr[i];
+        }
+        int maxSum = currentSum;
+        for (int i = k; i < arr.length; i++) {
+            currentSum = currentSum - arr[i - k] + arr[i];
+            maxSum = Math.max(currentSum, maxSum);
+        }
+        return (double) maxSum / k;
+    }
+
+    public static int longestSubString(String string) {
+        Set set = new HashSet();
+        int left=0,maxLength=0;
+        for(int right=0;right<string.length();right++){
+            while(set.contains(string.charAt(right))){
+                set.remove(string.charAt(left));
+                left++;
+
+            }
+            set.add(string.charAt(right));
+            maxLength = Math.max(maxLength,right-left+1);
+        }
+        return maxLength;
+
     }
 }
 
